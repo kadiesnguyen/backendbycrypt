@@ -7,7 +7,7 @@ Keep **local** and **product** configs separate. `NEXT_PUBLIC_*` is baked at **b
 | Env | File (gitignored) | Value |
 |-----|-------------------|--------|
 | Local | `.env.local` | `NEXT_PUBLIC_ADMIN_API_URL=http://localhost:8000/api/admin` |
-| Prod | `.env.production.local` on server | `NEXT_PUBLIC_ADMIN_API_URL=https://cms.bycrypt.net/api/admin` |
+| Prod | `.env.production.local` on server | `NEXT_PUBLIC_ADMIN_API_URL=https://cms.byblttrade.com/api/admin` |
 
 Templates in repo:
 
@@ -32,7 +32,7 @@ npm run dev   # port 3001
 ### Product
 
 ```bash
-bash /www/wwwroot/cms.bycrypt.net/deploy/pull.sh
+bash /www/wwwroot/cms.byblttrade.com/deploy/pull.sh
 ```
 
 ## Laravel API (`laravel`)
@@ -49,6 +49,6 @@ Product must have correct `APP_URL`, `CORS_ALLOWED_ORIGINS`, `BINANCE_TICKER_URL
 | Env | File | Value |
 |-----|------|--------|
 | Local | `.env.local` | `NEXT_PUBLIC_API_URL=http://localhost:8000` |
-| Prod | `.env` / `.env.production.local` on server | `NEXT_PUBLIC_API_URL=https://cms.bycrypt.net` |
+| Prod | `.env` / `.env.production.local` on server | `NEXT_PUBLIC_API_URL=https://cms.byblttrade.com` |
 
-Deploy: `/www/wwwroot/bycrypt.net/deploy.sh` (must preserve prod env across `git reset`/`pull`).
+Deploy: `/www/wwwroot/byblttrade.com/deploy.sh` (must preserve prod env across `git reset`/`pull`).

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # bycrypt CMS production deploy (Laravel API + admin-frontend)
-# Usage on server: bash /www/wwwroot/cms.bycrypt.net/deploy/pull.sh
+# Usage on server: bash /www/wwwroot/cms.byblttrade.com/deploy/pull.sh
 set -euo pipefail
 
-ROOT=/www/wwwroot/cms.bycrypt.net
+ROOT=/www/wwwroot/cms.byblttrade.com
 PHP=/www/server/php/82/bin/php
 export COMPOSER_ALLOW_SUPERUSER=1
 
 # --- prod public API base for admin UI (baked into Next.js at build) ---
-ADMIN_API_URL="${ADMIN_API_URL:-https://cms.bycrypt.net/api/admin}"
+ADMIN_API_URL="${ADMIN_API_URL:-https://cms.byblttrade.com/api/admin}"
 
 cd "$ROOT" && git pull origin main
 
@@ -40,4 +40,4 @@ fi
 
 pm2 restart bycrypt-cms-admin
 curl -sk -o /dev/null -w "api:%{http_code} admin:%{http_code}\n" \
-  https://cms.bycrypt.net/api/config https://cms.bycrypt.net/login
+  https://cms.byblttrade.com/api/config https://cms.byblttrade.com/login
