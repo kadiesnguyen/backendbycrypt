@@ -99,7 +99,7 @@ class AuthController extends Controller
                 $hasValidReferral = User::where('invit', $invitCode)->exists();
             }
 
-            if ($isEmailSignup && !$hasValidReferral) {
+            if ($isEmailSignup && !$hasValidReferral && EmailOtpService::enabled()) {
                 if (!$request->verification_code) {
                     return response()->json([
                         'status' => false,
@@ -517,11 +517,13 @@ class AuthController extends Controller
     {
         try {
             $user = JWTAuth::user();
+            $emailOtp = EmailOtpService::enabled();
+            $needsCode = $request->verify_type === 'google' || $emailOtp;
 
             $validator = Validator::make($request->all(), [
                 'paypassword' => ['required', 'string', 'regex:/^\d{6}$/'],
                 'confirm_paypassword' => 'required|string|same:paypassword',
-                'verification_code' => 'required|string|size:6',
+                'verification_code' => $needsCode ? 'required|string|size:6' : 'nullable|string',
                 'verify_type' => 'required|string|in:email,google',
             ]);
 
@@ -546,7 +548,7 @@ class AuthController extends Controller
                         'message' => 'Mã Google Authenticator không hợp lệ',
                     ], 422);
                 }
-            } else {
+            } elseif ($emailOtp) {
                 $email = $this->resolveSecurityEmail($user);
                 if ($email === null) {
                     return response()->json([
@@ -569,7 +571,7 @@ class AuthController extends Controller
             ]);
 
             if ($updated) {
-                if ($request->verify_type === 'email') {
+                if ($request->verify_type === 'email' && $emailOtp) {
                     $otp->consume($this->resolveSecurityEmail($user) ?? '', EmailOtpService::PURPOSE_PAYPASSWORD);
                 }
 

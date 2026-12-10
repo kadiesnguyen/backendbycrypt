@@ -19,11 +19,20 @@ class EmailOtpService
 
     private const COOLDOWN_SECONDS = 120;
 
+    public static function enabled(): bool
+    {
+        return (bool) config('mail.otp_enabled', false);
+    }
+
     /**
      * @return array{code: string, expires_in: int}
      */
     public function send(string $email, string $purpose, string $ip): array
     {
+        if (!self::enabled()) {
+            throw new RuntimeException('Xác minh email đang tắt');
+        }
+
         $email = strtolower(trim($email));
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             throw new RuntimeException('Email không hợp lệ');

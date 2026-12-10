@@ -170,7 +170,7 @@ class SecurityController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'email' => 'required|string|email|max:255',
-            'code' => 'required|string|size:6',
+            'code' => EmailOtpService::enabled() ? 'required|string|size:6' : 'nullable|string',
         ]);
 
         if ($validator->fails()) {
@@ -184,7 +184,7 @@ class SecurityController extends Controller
         $user = JWTAuth::user();
         $email = strtolower(trim((string) $request->email));
 
-        if (!$otp->verify($email, (string) $request->code, EmailOtpService::PURPOSE_EMAIL_BIND)) {
+        if (EmailOtpService::enabled() && !$otp->verify($email, (string) $request->code, EmailOtpService::PURPOSE_EMAIL_BIND)) {
             return response()->json([
                 'status' => false,
                 'message' => 'Mã xác minh không hợp lệ hoặc đã hết hạn',
@@ -208,7 +208,9 @@ class SecurityController extends Controller
         $user->security_email = $email;
         $user->security_email_verified = 1;
         $user->save();
-        $otp->consume($email, EmailOtpService::PURPOSE_EMAIL_BIND);
+        if (EmailOtpService::enabled()) {
+            $otp->consume($email, EmailOtpService::PURPOSE_EMAIL_BIND);
+        }
 
         return response()->json([
             'status' => true,

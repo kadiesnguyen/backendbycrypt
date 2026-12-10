@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Config;
+use App\Services\EmailOtpService;
 use App\Support\LocalePhoneCatalog;
 use Illuminate\Http\Request;
 
@@ -15,6 +16,7 @@ class SettingController extends Controller
             $config = Config::first();
             $configData = $config->toArray();
             $configData['checkin_notify'] = htmlspecialchars_decode($config['checkin_notify'], ENT_QUOTES);
+            $configData['email_otp_enabled'] = EmailOtpService::enabled();
 
             return response()->json([
                 'status' => true,
