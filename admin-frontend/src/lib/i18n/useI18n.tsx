@@ -10,11 +10,13 @@ import {
 } from "react";
 import en from "./en";
 import vi from "./vi";
+import zh from "./zh";
 import {
   DEFAULT_LOCALE,
   LOCALE_STORAGE_KEY,
   interpolate,
   isLocale,
+  type Dictionary,
   type Locale,
   type TranslationParams,
 } from "./types";
@@ -25,7 +27,7 @@ type I18nContextValue = {
   t: (key: string, params?: TranslationParams) => string;
 };
 
-const dictionaries = { vi, en };
+const dictionaries: Record<Locale, Dictionary> = { vi, en, zh };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 

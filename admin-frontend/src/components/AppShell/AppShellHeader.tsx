@@ -67,6 +67,7 @@ export function AppShellHeader({ user, menuOpen = false, onMenuToggle }: AppShel
           >
             <option value="vi">{t("common.locale.vi")}</option>
             <option value="en">{t("common.locale.en")}</option>
+            <option value="zh">{t("common.locale.zh")}</option>
           </select>
         </label>
         <Link

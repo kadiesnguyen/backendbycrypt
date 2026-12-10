@@ -1,4 +1,6 @@
-export type Locale = "vi" | "en";
+export const LOCALES = ["vi", "en", "zh"] as const;
+
+export type Locale = (typeof LOCALES)[number];
 
 export type TranslationParams = Record<string, string | number>;
 
@@ -8,7 +10,7 @@ export const LOCALE_STORAGE_KEY = "admin_locale";
 export const DEFAULT_LOCALE: Locale = "vi";
 
 export function isLocale(value: string): value is Locale {
-  return value === "vi" || value === "en";
+  return (LOCALES as readonly string[]).includes(value);
 }
 
 export function interpolate(template: string, params?: TranslationParams): string {

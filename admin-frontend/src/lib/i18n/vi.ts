@@ -108,6 +108,7 @@ const vi: Dictionary = {
   "common.saving": "Đang lưu…",
   "common.locale.vi": "Tiếng Việt",
   "common.locale.en": "English",
+  "common.locale.zh": "简体中文",
 
   "action.add": "Thêm mới",
   "action.freeze": "Đóng băng",

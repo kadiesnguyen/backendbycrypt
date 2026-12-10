@@ -108,6 +108,7 @@ const en: Dictionary = {
   "common.saving": "Saving…",
   "common.locale.vi": "Tiếng Việt",
   "common.locale.en": "English",
+  "common.locale.zh": "简体中文",
 
   "action.add": "Add",
   "action.freeze": "Freeze",

@@ -32,6 +32,7 @@ class LocalePhoneCatalog
             ['id' => 15, 'code' => 'nl', 'name' => 'Nederlands', 'phone_code' => '31', 'flag_url' => 'https://flagcdn.com/nl.svg'],
             ['id' => 16, 'code' => 'en-SG', 'name' => 'English (Singapore)', 'phone_code' => '65', 'flag_url' => 'https://flagcdn.com/sg.svg'],
             ['id' => 17, 'code' => 'ms', 'name' => 'Bahasa Melayu', 'phone_code' => '60', 'flag_url' => 'https://flagcdn.com/my.svg'],
+            ['id' => 18, 'code' => 'zh', 'name' => '简体中文', 'phone_code' => '86', 'flag_url' => 'https://flagcdn.com/cn.svg'],
         ];
     }
 
@@ -61,6 +62,7 @@ class LocalePhoneCatalog
             'nl' => 'Hà Lan',
             'en-SG' => 'Singapore',
             'ms' => 'Malaysia',
+            'zh' => 'Trung Quốc',
         ];
     }
 
