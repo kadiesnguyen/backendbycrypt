@@ -14,6 +14,9 @@ export function SystemParamsContainer() {
   const [kefu, setKefu] = useState("");
   const [telegram, setTelegram] = useState("");
   const [chatScript, setChatScript] = useState("");
+  const [chatScript2, setChatScript2] = useState("");
+  const [chatName, setChatName] = useState("");
+  const [chatName2, setChatName2] = useState("");
   const [footertext, setFootertext] = useState("");
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -22,6 +25,9 @@ export function SystemParamsContainer() {
     setKefu(data.data.kefu ?? "");
     setTelegram(data.data.telegram ?? "");
     setChatScript(data.data.chat_script ?? "");
+    setChatScript2(data.data.chat_script_2 ?? "");
+    setChatName(data.data.chat_name ?? "");
+    setChatName2(data.data.chat_name_2 ?? "");
     setFootertext(data.data.footertext ?? "");
   }, [data]);
 
@@ -29,7 +35,15 @@ export function SystemParamsContainer() {
     e.preventDefault();
     setSaveError(null);
     try {
-      await update.mutateAsync({ kefu, telegram, chat_script: chatScript, footertext });
+      await update.mutateAsync({
+        kefu,
+        telegram,
+        chat_script: chatScript,
+        chat_script_2: chatScript2,
+        chat_name: chatName.trim(),
+        chat_name_2: chatName2.trim(),
+        footertext,
+      });
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : t("common.saveFailed"));
     }
@@ -64,17 +78,55 @@ export function SystemParamsContainer() {
               className="mt-1 w-full rounded border border-border bg-surface-elevated px-3 py-2 text-sm"
             />
           </div>
-          <div>
-            <label className="block text-sm">{t("page.system.chatScript")}</label>
-            <p className="mt-1 text-xs text-muted">{t("page.system.chatScriptHint")}</p>
-            <textarea
-              rows={10}
-              value={chatScript}
-              onChange={(e) => setChatScript(e.target.value)}
-              spellCheck={false}
-              className="mt-2 w-full rounded border border-border bg-surface-elevated px-3 py-2 font-mono text-xs leading-5"
-              placeholder={t("page.system.chatScriptPlaceholder")}
-            />
+          <div className="space-y-4">
+            <p className="text-xs text-muted">{t("page.system.chatScriptHint")}</p>
+            <p className="text-xs text-muted">{t("page.system.chatNameHint")}</p>
+            <div>
+              <label htmlFor="chat-name-1" className="block text-sm">{t("page.system.chatName1")}</label>
+              <input
+                id="chat-name-1"
+                maxLength={50}
+                value={chatName}
+                onChange={(e) => setChatName(e.target.value)}
+                className="mt-1 w-full rounded border border-border bg-surface-elevated px-3 py-2 text-sm"
+                placeholder="CSKH 1"
+              />
+            </div>
+            <div>
+              <label htmlFor="chat-script-1" className="block text-sm">{t("page.system.chatScript1")}</label>
+              <textarea
+                id="chat-script-1"
+                rows={4}
+                value={chatScript}
+                onChange={(e) => setChatScript(e.target.value)}
+                spellCheck={false}
+                className="mt-2 w-full rounded border border-border bg-surface-elevated px-3 py-2 font-mono text-xs leading-5"
+                placeholder={t("page.system.chatScriptPlaceholder")}
+              />
+            </div>
+            <div>
+              <label htmlFor="chat-name-2" className="block text-sm">{t("page.system.chatName2")}</label>
+              <input
+                id="chat-name-2"
+                maxLength={50}
+                value={chatName2}
+                onChange={(e) => setChatName2(e.target.value)}
+                className="mt-1 w-full rounded border border-border bg-surface-elevated px-3 py-2 text-sm"
+                placeholder="CSKH 2"
+              />
+            </div>
+            <div>
+              <label htmlFor="chat-script-2" className="block text-sm">{t("page.system.chatScript2")}</label>
+              <textarea
+                id="chat-script-2"
+                rows={4}
+                value={chatScript2}
+                onChange={(e) => setChatScript2(e.target.value)}
+                spellCheck={false}
+                className="mt-2 w-full rounded border border-border bg-surface-elevated px-3 py-2 font-mono text-xs leading-5"
+                placeholder={t("page.system.chatScriptPlaceholder")}
+              />
+            </div>
           </div>
           <div>
             <label className="block text-sm">{t("page.system.footerText")}</label>

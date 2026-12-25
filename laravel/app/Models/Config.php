@@ -65,6 +65,9 @@ class Config extends Model
         'checkin_notify_status',
         'telegram',
         'chat_script',
+        'chat_script_2',
+        'chat_name',
+        'chat_name_2',
     ];
 
     /**

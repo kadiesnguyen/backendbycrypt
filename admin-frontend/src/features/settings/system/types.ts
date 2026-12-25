@@ -3,7 +3,10 @@ export type SystemParams = {
   kefu: string;
   appeal: string;
   telegram: string;
-  chat_script: string;
+  chat_script: string | null;
+  chat_script_2: string | null;
+  chat_name: string | null;
+  chat_name_2: string | null;
   tymoney: string;
   regswitch: number;
   tbswitch: number;
